@@ -1,6 +1,6 @@
 export class CreateBookDto {
-    title: string;
-    description: string;
-    authors: string;
-    favorite: boolean
+  title: string;
+  description: string;
+  authors: string;
+  favorite: boolean;
 }
