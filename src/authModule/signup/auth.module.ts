@@ -9,7 +9,7 @@ import { LoginModule } from '../login/login.module'; // Импортируем L
 @Module({
   imports: [
     MongooseModule.forFeature([{ name: User.name, schema: SignupSchema }]),
-    LoginModule, // ← LoginUserService будет доступен
+    LoginModule,
   ],
   controllers: [AuthController],
   providers: [CreateUserService],

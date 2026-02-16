@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { LoginUserService } from './login.service';
+import { JwtStrategy } from './jwt.strategy';
 import { LoginController } from './login.controller';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule } from '@nestjs/config';
@@ -15,7 +16,7 @@ import { ConfigModule } from '@nestjs/config';
     ConfigModule.forRoot(),
   ],
   controllers: [LoginController],
-  providers: [LoginUserService],
-  exports: [],
+  providers: [LoginUserService, JwtStrategy],
+  exports: [JwtStrategy],
 })
 export class LoginModule {}

@@ -1,7 +1,6 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 import { CreateUserService } from './auth.service';
 import type { CreateUserDto } from './dto/create-user.dto';
-import { SignupSchema } from './schemas/signup.schema';
 import { AuthGuard } from '../authGuard/auth.guard';
 import { PublicRoute } from '../auth.meta';
 

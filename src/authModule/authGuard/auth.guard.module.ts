@@ -1,12 +1,15 @@
-// auth-guard/auth-guard.module.ts
 import { Module } from '@nestjs/common';
 import { AuthGuard } from './auth.guard';
+import { APP_GUARD } from '@nestjs/core';
 
 @Module({
-  imports: [], // ← Убрать все импорты
+  imports: [],
   providers: [
-    AuthGuard, // ← Регистрируем Guard напрямую, без useClass
+    {
+      provide: APP_GUARD,
+      useExisting: AuthGuard,
+    },
   ],
-  exports: [AuthGuard], // ← Экспортируем Guard
+  exports: [AuthGuard],
 })
 export class AuthGuardModule {}
